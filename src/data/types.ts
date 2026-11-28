@@ -362,5 +362,9 @@ export interface GuideProgressRecord extends BaseEntity {
   linkedCounterId: string | null
   startedAt: string
   lastAdvancedAt: string
+  // Set only by the "next" button (not back/goTo/checkpoints), so the follow
+  // screen can answer "did I already tap at the end of this row?". Absent on
+  // records created before it existed; no schema version needed (not indexed).
+  lastNextAt?: string | null
   completedAt: string | null
 }
