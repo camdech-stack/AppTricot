@@ -39,6 +39,10 @@ import {
   type ProjectRecord,
 } from '../../../data'
 
+function formatClockTime(iso: string): string {
+  return new Date(iso).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })
+}
+
 const TEXT_SIZE_CLASS: Record<GuideRowTextSize, string | undefined> = {
   small: styles.textSizeSmall,
   medium: styles.textSizeMedium,
@@ -256,6 +260,11 @@ export function GuideFollowScreen({ projectId, guideId, guideName, project, cont
       </div>
 
       <div className={styles.buttonZone}>
+        {progress.lastNextAt && (
+          <p className={styles.lastNext}>
+            Dernier appui : {formatClockTime(progress.lastNextAt)}
+          </p>
+        )}
         <button type="button" className={styles.nextButton} onClick={() => void advanceGuide(projectId, guideId, { type: 'next' })}>
           {nextButtonLabel}
         </button>

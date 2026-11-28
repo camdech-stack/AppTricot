@@ -304,6 +304,7 @@ export async function advanceGuide(projectId: string, guideId: string, action: G
         ...record,
         pieces: { ...record.pieces, [pieceId]: updatedPieceProgress },
         lastAdvancedAt: now,
+        ...(action.type === 'next' ? { lastNextAt: now } : {}),
         updatedAt: now,
       }
 

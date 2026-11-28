@@ -133,6 +133,12 @@
     calc(var(--safe-left) + var(--space-20));
 }
 
+.lastNext {
+  align-self: center;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
 .nextButton {
   min-height: var(--counter-btn-min);
   width: 100%;
